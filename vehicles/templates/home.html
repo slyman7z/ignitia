@@ -3,10 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title> Ignitia Strategies — Luxury & Performance Automobiles</title>
-<script src="https://cdn.tailwindcss.com"></script>
+<title>Ignitia Strategies — Luxury & Performance Automobiles</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
 <script>
 tailwind.config = {
   theme: {
@@ -16,261 +18,274 @@ tailwind.config = {
         body: ['Inter', 'sans-serif'],
       },
       colors: {
-        ink: '#0a0a0c',
-        carbon: '#111114',
-        steel: '#1a1a1f',
+        navy: {
+          950: '#060d1f',
+          900: '#09132b',
+          800: '#0e1c3d',
+          700: '#152854',
+        },
         accent: '#38bdf8',
         accent2: '#0284c7',
+        gold: '#f59e0b',
       }
     }
   }
 }
 </script>
 <style>
-  :root { --mx: 50%; --my: 30%; }
-  html, body { background:#0a0a0c; }
-  body { font-family:'Inter',sans-serif; overflow-x:hidden; cursor:none; }
-  @media (hover:none) { body { cursor:auto; } .cursor-dot,.cursor-ring,.spotlight { display:none; } }
+  html, body { background: #11265c; color: #cbd5e1; }
+  body { font-family: 'Inter', sans-serif; overflow-x: hidden; }
 
-  /* ---------- Cursor spotlight ---------- */
-  .spotlight {
-    position:fixed; inset:0; pointer-events:none; z-index:1;
-    background: radial-gradient(600px circle at var(--mx) var(--my), rgba(56,189,248,.08), rgba(56,189,248,.03) 40%, transparent 70%);
-    transition: background .08s linear;
+  /* ---------- Lightweight GPU-composited custom cursor (desktop pointer only) ---------- */
+  @media (hover: hover) and (pointer: fine) {
+    body, a, button, input { cursor: none; }
+    .cursor-dot, .cursor-ring {
+      position: fixed; top: 0; left: 0; pointer-events: none; z-index: 9999;
+      border-radius: 9999px; will-change: transform;
+    }
+    .cursor-dot {
+      width: 8px; height: 8px; background: #38bdf8;
+      margin: -4px 0 0 -4px;
+    }
+    .cursor-ring {
+      width: 36px; height: 36px; border: 1.5px solid rgba(56, 189, 248, 0.5);
+      margin: -18px 0 0 -18px;
+      transition: width .2s ease, height .2s ease, margin .2s ease, background-color .2s ease, border-color .2s ease;
+    }
+    .cursor-ring.grow {
+      width: 58px; height: 58px; margin: -29px 0 0 -29px;
+      border-color: rgba(245, 158, 11, 0.85); background: rgba(245, 158, 11, 0.1);
+    }
   }
-  .cursor-dot {
-    position:fixed; top:0; left:0; width:8px; height:8px; border-radius:9999px;
-    background:#38bdf8; pointer-events:none; z-index:9999; transform:translate(-50%,-50%);
+  @media (hover: none), (pointer: coarse) {
+    .cursor-dot, .cursor-ring { display: none; }
   }
-  .cursor-ring {
-    position:fixed; top:0; left:0; width:38px; height:38px; border-radius:9999px;
-    border:1.5px solid rgba(56,189,248,.55); pointer-events:none; z-index:9998;
-    transform:translate(-50%,-50%); transition:width .25s, height .25s, border-color .25s, background .25s;
-  }
-  .cursor-ring.grow { width:64px; height:64px; border-color:rgba(56,189,248,.9); background:rgba(56,189,248,.08); }
 
   /* ---------- Magnetic buttons ---------- */
-  .magnetic { display:inline-flex; will-change:transform; transition:transform .18s cubic-bezier(.22,1,.36,1); }
+  .magnetic { display: inline-flex; will-change: transform; transition: transform .18s cubic-bezier(.22,1,.36,1), background-color .2s, border-color .2s, color .2s; }
 
   /* ---------- Scroll reveal ---------- */
-  .reveal { opacity:0; transform:translateY(48px); transition:opacity .9s cubic-bezier(.22,1,.36,1), transform .9s cubic-bezier(.22,1,.36,1); }
-  .reveal.revealed { opacity:1; transform:translateY(0); }
-  .reveal-left { transform:translateX(-56px); }
-  .reveal-right { transform:translateX(56px); }
-  .reveal-left.revealed, .reveal-right.revealed { transform:translateX(0); }
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s cubic-bezier(.22,1,.36,1), transform .7s cubic-bezier(.22,1,.36,1); }
+  .reveal.revealed { opacity: 1; transform: translateY(0); }
+  .reveal-left { transform: translateX(-32px); }
+  .reveal-right { transform: translateX(32px); }
+  .reveal-left.revealed, .reveal-right.revealed { transform: translateX(0); }
 
-  /* ---------- Hero ---------- */
-  .hero-img { mask-image: linear-gradient(to bottom, black 55%, transparent 100%); -webkit-mask-image: linear-gradient(to bottom, black 55%, transparent 100%); }
-  .headline-stroke { -webkit-text-stroke:1px rgba(255,255,255,.25); color:transparent; }
+  /* ---------- Hero & Gradient Text ---------- */
+  .headline-gradient {
+    background: linear-gradient(135deg, #38bdf8 0%, #818cf8 52%, #fbbf24 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
 
   /* ---------- Marquee ---------- */
-  @keyframes marquee { from { transform:translateX(0);} to { transform:translateX(-50%);} }
-  .marquee-track { animation: marquee 28s linear infinite; }
+  @keyframes marquee { from { transform: translate3d(0,0,0); } to { transform: translate3d(-50%,0,0); } }
+  .marquee-track { animation: marquee 30s linear infinite; will-change: transform; }
+  .marquee-track:hover { animation-play-state: paused; }
 
-  /* ---------- Card shine + lift ---------- */
-  .car-card { transition:transform .5s cubic-bezier(.22,1,.36,1), box-shadow .5s; }
-  .car-card:hover { transform:translateY(-10px); box-shadow:0 30px 60px -20px rgba(56,189,248,.18); }
-  .car-card .card-img { transition:transform .8s cubic-bezier(.22,1,.36,1); }
-  .car-card:hover .card-img { transform:scale(1.06); }
-
-  .grain::after {
-    content:""; position:fixed; inset:0; z-index:60; pointer-events:none; opacity:.05;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E");
-  }
-  @keyframes floaty { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
-  .floaty { animation:floaty 5s ease-in-out infinite; }
+  /* ---------- Card lift ---------- */
+  .car-card { transition: transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s ease, border-color .35s ease; }
+  .car-card:hover { transform: translateY(-6px); box-shadow: 0 24px 50px -15px rgba(56, 189, 248, 0.2); }
+  .car-card .card-img { transition: transform .6s cubic-bezier(.22,1,.36,1); }
+  .car-card:hover .card-img { transform: scale(1.04); }
 </style>
-<base target="_blank">
 </head>
-<body class="grain text-neutral-200 antialiased selection:bg-accent selection:text-ink">
+<body class="antialiased selection:bg-accent selection:text-navy-950">
 
-<div class="spotlight"></div>
 <div class="cursor-dot"></div>
 <div class="cursor-ring"></div>
 
 <!-- ================= NAV ================= -->
-<header class="fixed top-0 inset-x-0 z-50 backdrop-blur-md bg-ink/70 border-b border-white/5">
+<header class="fixed top-0 inset-x-0 z-50 backdrop-blur-md bg-navy-950/80 border-b border-sky-400/15">
   <nav class="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
-    <a href="#" class="font-display font-700 tracking-[0.3em] text-lg text-white hoverable">
-       Ignitia Strategies<span class="text-accent">.</span>MOTORS
+    <a href="#" class="font-display font-bold tracking-[0.22em] text-base sm:text-lg text-white hoverable">
+      IGNITIA STRATEGIES<span class="text-gold">.</span>MOTORS
     </a>
-    <div class="hidden md:flex items-center gap-8 text-sm text-neutral-400">
+    <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
       <a href="#inventory" class="hover:text-accent transition-colors hoverable">Inventory</a>
       <a href="#shipping" class="hover:text-accent transition-colors hoverable">Shipping</a>
       <a href="#why" class="hover:text-accent transition-colors hoverable">Why Us</a>
       <a href="#contact" class="hover:text-accent transition-colors hoverable">Contact</a>
     </div>
-    <a href="#inventory" class="magnetic hoverable bg-accent text-ink font-semibold text-sm px-5 py-2.5 rounded-full hover:bg-accent2 transition-colors">
+    <a href="#inventory" class="magnetic hoverable bg-gradient-to-r from-accent to-blue-500 text-navy-950 font-semibold text-sm px-5 py-2.5 rounded-full shadow-lg shadow-sky-500/20 hover:opacity-95">
       Browse Cars
     </a>
   </nav>
 </header>
 
 <!-- ================= HERO ================= -->
-<section class="relative min-h-screen flex items-end overflow-hidden">
-  <!-- <img src="assets/hero.png" alt="Sports car in studio" class="hero-img absolute inset-0 w-full h-full object-cover opacity-60"> -->
-   <img
-  src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1920&q=85"
-  alt="Luxury sports car"object-cover
-  class="hero-img absolute inset-0 w-full h-full object-cover opacity-60"
->
-  <div class="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-transparent"></div>
+<section class="relative min-h-[92vh] flex items-end overflow-hidden bg-gradient-to-br from-navy-950 via-navy-900 to-navy-800">
+  <!-- Ambient navy glow orbs -->
+  <div class="pointer-events-none absolute -top-24 -left-24 w-[28rem] h-[28rem] rounded-full bg-sky-500/15 blur-3xl"></div>
+  <div class="pointer-events-none absolute top-1/3 -right-24 w-[26rem] h-[26rem] rounded-full bg-amber-400/10 blur-3xl"></div>
 
-  <div class="relative z-10 max-w-7xl mx-auto px-6 pb-24 pt-40 w-full">
-    <p class="reveal text-accent tracking-[0.4em] text-xs uppercase mb-6">Est. 2009 · Curated Performance Automobiles</p>
-    <h1 class="reveal font-display font-700 leading-[0.95] text-6xl md:text-8xl lg:text-9xl text-white" style="transition-delay:.1s">
-      DRIVE THE<br><span class="headline-stroke">EXTRAORDINARY</span>
+  <img
+    src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1600&q=80"
+    alt="Luxury sports car in studio"
+    fetchpriority="high"
+    decoding="async"
+    class="absolute inset-0 w-full h-full object-cover opacity-45 mix-blend-luminosity"
+  >
+  <div class="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/75 to-navy-900/30"></div>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-6 pb-20 pt-36 w-full">
+    <div class="reveal inline-flex items-center gap-2.5 bg-navy-800/80 backdrop-blur border border-sky-400/25 rounded-full px-4 py-1.5 mb-6">
+      <span class="w-2 h-2 rounded-full bg-gold"></span>
+      <span class="text-sky-200 font-semibold tracking-[0.25em] text-xs uppercase">Est. 2009 · Curated Performance Automobiles</span>
+    </div>
+    <h1 class="reveal font-display font-bold leading-[0.95] text-5xl sm:text-7xl md:text-8xl lg:text-9xl text-white" style="transition-delay:.05s">
+      DRIVE THE<br><span class="headline-gradient">EXTRAORDINARY</span>
     </h1>
-    <p class="reveal mt-8 max-w-xl text-neutral-400 text-lg leading-relaxed" style="transition-delay:.2s">
+    <p class="reveal mt-7 max-w-xl text-slate-300 text-lg leading-relaxed" style="transition-delay:.1s">
       Hand-selected luxury and performance vehicles, inspected by master technicians
       and delivered to your door — anywhere in the world, fully insured.
     </p>
-    <div class="reveal mt-10 flex flex-wrap gap-4" style="transition-delay:.3s">
-      <a href="#inventory" class="magnetic hoverable bg-accent text-ink font-semibold px-8 py-4 rounded-full hover:bg-accent2 transition-colors">View Inventory</a>
-      <a href="#shipping" class="magnetic hoverable border border-white/20 text-white font-semibold px-8 py-4 rounded-full hover:border-accent hover:text-accent transition-colors">Shipping Details</a>
+    <div class="reveal mt-9 flex flex-wrap gap-4" style="transition-delay:.15s">
+      <a href="#inventory" class="magnetic hoverable bg-gradient-to-r from-accent to-blue-500 text-navy-950 font-semibold px-8 py-4 rounded-full shadow-lg shadow-sky-500/25 hover:opacity-95">View Inventory</a>
+      <a href="#shipping" class="magnetic hoverable bg-navy-800/80 border border-sky-400/30 text-white font-semibold px-8 py-4 rounded-full hover:border-gold hover:text-gold">Shipping Details</a>
     </div>
 
-    <div class="reveal mt-16 grid grid-cols-2 md:grid-cols-4 gap-8 border-t border-white/10 pt-8" style="transition-delay:.4s">
-      <div><p class="font-display text-3xl text-white font-600" data-count="2400">0</p><p class="text-neutral-500 text-sm mt-1">Cars Delivered</p></div>
-      <div><p class="font-display text-3xl text-white font-600"><span data-count="42">0</span>+</p><p class="text-neutral-500 text-sm mt-1">Countries Served</p></div>
-      <div><p class="font-display text-3xl text-white font-600"><span data-count="17">0</span> yrs</p><p class="text-neutral-500 text-sm mt-1">In Business</p></div>
-      <div><p class="font-display text-3xl text-white font-600">4.9<span class="text-accent">★</span></p><p class="text-neutral-500 text-sm mt-1">Client Rating</p></div>
+    <div class="reveal mt-16 grid grid-cols-2 md:grid-cols-4 gap-8 border-t border-sky-400/15 pt-8" style="transition-delay:.2s">
+      <div><p class="font-display text-3xl text-white font-bold" data-count="2400">2,400</p><p class="text-slate-400 text-sm mt-1">Cars Delivered</p></div>
+      <div><p class="font-display text-3xl text-white font-bold"><span data-count="42">42</span>+</p><p class="text-slate-400 text-sm mt-1">Countries Served</p></div>
+      <div><p class="font-display text-3xl text-white font-bold"><span data-count="17">17</span> yrs</p><p class="text-slate-400 text-sm mt-1">In Business</p></div>
+      <div><p class="font-display text-3xl text-white font-bold">4.9<span class="text-gold">★</span></p><p class="text-slate-400 text-sm mt-1">Client Rating</p></div>
     </div>
   </div>
 </section>
 
 <!-- ================= MARQUEE ================= -->
-<div class="overflow-hidden border-y border-white/5 bg-carbon py-4">
-  <div class="marquee-track flex whitespace-nowrap gap-12 font-display text-sm tracking-[0.35em] text-neutral-600 uppercase">
-    <span>Porsche</span><span class="text-accent">·</span><span>Lamborghini</span><span class="text-accent">·</span><span>BMW</span><span class="text-accent">·</span><span>Cadillac</span><span class="text-accent">·</span><span>Mercedes-AMG</span><span class="text-accent">·</span><span>Ferrari</span><span class="text-accent">·</span><span>Aston Martin</span><span class="text-accent">·</span>
-    <span>Porsche</span><span class="text-accent">·</span><span>Lamborghini</span><span class="text-accent">·</span><span>BMW</span><span class="text-accent">·</span><span>Cadillac</span><span class="text-accent">·</span><span>Mercedes-AMG</span><span class="text-accent">·</span><span>Ferrari</span><span class="text-accent">·</span><span>Aston Martin</span><span class="text-accent">·</span>
+<div class="overflow-hidden border-y border-sky-400/15 bg-navy-900 py-4">
+  <div class="marquee-track flex w-max whitespace-nowrap gap-12 font-display text-xs sm:text-sm font-semibold tracking-[0.35em] text-slate-400 uppercase">
+    <span>Porsche</span><span class="text-gold">·</span><span>Lamborghini</span><span class="text-accent">·</span><span>BMW</span><span class="text-gold">·</span><span>Cadillac</span><span class="text-accent">·</span><span>Mercedes-AMG</span><span class="text-gold">·</span><span>Ferrari</span><span class="text-accent">·</span><span>Aston Martin</span><span class="text-gold">·</span>
+    <span>Porsche</span><span class="text-gold">·</span><span>Lamborghini</span><span class="text-accent">·</span><span>BMW</span><span class="text-gold">·</span><span>Cadillac</span><span class="text-accent">·</span><span>Mercedes-AMG</span><span class="text-gold">·</span><span>Ferrari</span><span class="text-accent">·</span><span>Aston Martin</span><span class="text-gold">·</span>
   </div>
 </div>
 
 <!-- ================= INVENTORY ================= -->
-<section id="inventory" class="relative max-w-7xl mx-auto px-6 py-28">
+<section id="inventory" class="relative max-w-7xl mx-auto px-6 py-24">
   <div class="flex flex-wrap items-end justify-between gap-6 mb-14">
     <div>
-      <p class="reveal text-accent tracking-[0.4em] text-xs uppercase mb-4">Current Inventory</p>
-      <h2 class="reveal font-display font-700 text-4xl md:text-6xl text-white" style="transition-delay:.1s">The Collection</h2>
+      <p class="reveal text-accent font-semibold tracking-[0.35em] text-xs uppercase mb-3">Current Inventory</p>
+      <h2 class="reveal font-display font-bold text-4xl md:text-6xl text-white">The Collection</h2>
     </div>
-    <p class="reveal max-w-md text-neutral-500" style="transition-delay:.2s">Every vehicle undergoes a 212-point inspection and ships with a full history report, fresh service, and our 12-month powertrain warranty.</p>
+    <p class="reveal max-w-md text-slate-400">Every vehicle undergoes a 212-point inspection and ships with a full history report, fresh service, and our 12-month powertrain warranty.</p>
   </div>
 
   <div class="grid md:grid-cols-2 gap-8">
 
     <!-- CARD 1 -->
-    <article class="car-card reveal group bg-carbon border border-white/5 rounded-2xl overflow-hidden hover:border-accent/30">
-      <div class="relative h-64 overflow-hidden">
-        <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=900&q=85"
-     alt="Vanta GT" class="card-img w-full h-full object-cover">
-        <span class="absolute top-4 left-4 bg-accent text-ink text-xs font-semibold px-3 py-1 rounded-full">Electric</span>
-        <span class="absolute top-4 right-4 bg-ink/70 backdrop-blur text-xs px-3 py-1 rounded-full border border-white/10">In Stock</span>
+    <article class="car-card reveal group bg-navy-900 border border-sky-400/15 rounded-2xl overflow-hidden hover:border-accent/50">
+      <div class="relative h-64 overflow-hidden bg-navy-800">
+        <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=80"
+             alt="Vanta GT" loading="lazy" decoding="async" class="card-img w-full h-full object-cover">
+        <span class="absolute top-4 left-4 bg-accent text-navy-950 text-xs font-bold px-3 py-1 rounded-full">Electric</span>
+        <span class="absolute top-4 right-4 bg-navy-950/80 backdrop-blur text-sky-200 text-xs font-medium px-3 py-1 rounded-full border border-sky-400/20">In Stock</span>
       </div>
       <div class="p-7">
         <div class="flex items-start justify-between gap-4">
           <div>
-            <h3 class="font-display text-2xl text-white font-600">Vanta GT</h3>
-            <p class="text-neutral-500 text-sm mt-1">2026 · Electric Performance Sedan · 750 hp · 0–60 in 2.9s</p>
+            <h3 class="font-display text-2xl text-white font-semibold">Vanta GT</h3>
+            <p class="text-slate-400 text-sm mt-1">2026 · Electric Performance Sedan · 750 hp · 0–60 in 2.9s</p>
           </div>
-          <p class="font-display text-2xl text-accent font-600 whitespace-nowrap">$128,500</p>
+          <p class="font-display text-2xl text-accent font-bold whitespace-nowrap">$128,500</p>
         </div>
-        <p class="text-neutral-400 text-sm mt-4 leading-relaxed">A silent grand tourer wrapped in obsidian. Dual-motor AWD, adaptive air suspension, and a 405-mile range — luxury that moves like lightning.</p>
+        <p class="text-slate-300 text-sm mt-4 leading-relaxed">A silent grand tourer wrapped in obsidian. Dual-motor AWD, adaptive air suspension, and a 405-mile range — luxury that moves like lightning.</p>
         <div class="flex gap-3 mt-6">
-          <a href="#contact" class="magnetic hoverable flex-1 text-center bg-white/5 border border-white/10 text-white text-sm font-semibold py-3 rounded-full hover:border-accent hover:text-accent transition-colors">Reserve Test Drive</a>
-          <a href="#shipping" class="magnetic hoverable bg-accent text-ink text-sm font-semibold px-6 py-3 rounded-full hover:bg-accent2 transition-colors">Buy Now</a>
+          <a href="#contact" class="magnetic hoverable flex-1 text-center bg-navy-800 border border-sky-400/20 text-white text-sm font-semibold py-3 rounded-full hover:border-accent hover:text-accent">Reserve Test Drive</a>
+          <a href="#shipping" class="magnetic hoverable bg-accent text-navy-950 text-sm font-semibold px-6 py-3 rounded-full hover:bg-sky-300">Buy Now</a>
         </div>
       </div>
     </article>
 
     <!-- CARD 2 -->
-    <article class="car-card reveal group bg-carbon border border-white/5 rounded-2xl overflow-hidden hover:border-accent/30" style="transition-delay:.1s">
-      <div class="relative h-64 overflow-hidden">
-        <img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=900&q=85"
-     alt="Auren LX" class="card-img w-full h-full object-cover">
-        <span class="absolute top-4 left-4 bg-white text-ink text-xs font-semibold px-3 py-1 rounded-full">SUV</span>
-        <span class="absolute top-4 right-4 bg-ink/70 backdrop-blur text-xs px-3 py-1 rounded-full border border-white/10">In Stock</span>
+    <article class="car-card reveal group bg-navy-900 border border-sky-400/15 rounded-2xl overflow-hidden hover:border-accent/50">
+      <div class="relative h-64 overflow-hidden bg-navy-800">
+        <img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=800&q=80"
+             alt="Auren LX" loading="lazy" decoding="async" class="card-img w-full h-full object-cover">
+        <span class="absolute top-4 left-4 bg-white text-navy-950 text-xs font-bold px-3 py-1 rounded-full">SUV</span>
+        <span class="absolute top-4 right-4 bg-navy-950/80 backdrop-blur text-sky-200 text-xs font-medium px-3 py-1 rounded-full border border-sky-400/20">In Stock</span>
       </div>
       <div class="p-7">
         <div class="flex items-start justify-between gap-4">
           <div>
-            <h3 class="font-display text-2xl text-white font-600">Auren LX</h3>
-            <p class="text-neutral-500 text-sm mt-1">2025 · Super SUV · Twin-Turbo V8 · 657 hp</p>
+            <h3 class="font-display text-2xl text-white font-semibold">Auren LX</h3>
+            <p class="text-slate-400 text-sm mt-1">2025 · Super SUV · Twin-Turbo V8 · 657 hp</p>
           </div>
-          <p class="font-display text-2xl text-accent font-600 whitespace-nowrap">$231,000</p>
+          <p class="font-display text-2xl text-accent font-bold whitespace-nowrap">$231,000</p>
         </div>
-        <p class="text-neutral-400 text-sm mt-4 leading-relaxed">Supercar DNA in a commanding silhouette. Carbon-ceramic brakes, rear-wheel steering, and a handcrafted cabin dressed in saddle leather.</p>
+        <p class="text-slate-300 text-sm mt-4 leading-relaxed">Supercar DNA in a commanding silhouette. Carbon-ceramic brakes, rear-wheel steering, and a handcrafted cabin dressed in saddle leather.</p>
         <div class="flex gap-3 mt-6">
-          <a href="#contact" class="magnetic hoverable flex-1 text-center bg-white/5 border border-white/10 text-white text-sm font-semibold py-3 rounded-full hover:border-accent hover:text-accent transition-colors">Reserve Test Drive</a>
-          <a href="#shipping" class="magnetic hoverable bg-accent text-ink text-sm font-semibold px-6 py-3 rounded-full hover:bg-accent2 transition-colors">Buy Now</a>
+          <a href="#contact" class="magnetic hoverable flex-1 text-center bg-navy-800 border border-sky-400/20 text-white text-sm font-semibold py-3 rounded-full hover:border-accent hover:text-accent">Reserve Test Drive</a>
+          <a href="#shipping" class="magnetic hoverable bg-accent text-navy-950 text-sm font-semibold px-6 py-3 rounded-full hover:bg-sky-300">Buy Now</a>
         </div>
       </div>
     </article>
 
     <!-- CARD 3 -->
-    <article class="car-card reveal group bg-carbon border border-white/5 rounded-2xl overflow-hidden hover:border-accent/30" style="transition-delay:.15s">
-      <div class="relative h-64 overflow-hidden">
-        <img src="https://images.unsplash.com/photo-151SUV_PLACEHOLDER?w=900&q=85"
-     alt="Meridian Executive" class="card-img w-full h-full object-cover">
-        <span class="absolute top-4 left-4 bg-white text-ink text-xs font-semibold px-3 py-1 rounded-full">Executive</span>
-        <span class="absolute top-4 right-4 bg-accent/90 text-ink text-xs font-semibold px-3 py-1 rounded-full">New Arrival</span>
+    <article class="car-card reveal group bg-navy-900 border border-sky-400/15 rounded-2xl overflow-hidden hover:border-accent/50">
+      <div class="relative h-64 overflow-hidden bg-navy-800">
+        <img src="https://images.unsplash.com/photo-1533473359330-0f796576ed3e?auto=format&fit=crop&w=800&q=80"
+             alt="Meridian Executive" loading="lazy" decoding="async" class="card-img w-full h-full object-cover">
+        <span class="absolute top-4 left-4 bg-white text-navy-950 text-xs font-bold px-3 py-1 rounded-full">Executive</span>
+        <span class="absolute top-4 right-4 bg-gold text-navy-950 text-xs font-bold px-3 py-1 rounded-full">New Arrival</span>
       </div>
       <div class="p-7">
         <div class="flex items-start justify-between gap-4">
           <div>
-            <h3 class="font-display text-2xl text-white font-600">Meridian Executive</h3>
-            <p class="text-neutral-500 text-sm mt-1">2026 · Full-Size Luxury SUV · 6.2L V8 · 7 Seats</p>
+            <h3 class="font-display text-2xl text-white font-semibold">Meridian Executive</h3>
+            <p class="text-slate-400 text-sm mt-1">2026 · Full-Size Luxury SUV · 6.2L V8 · 7 Seats</p>
           </div>
-          <p class="font-display text-2xl text-accent font-600 whitespace-nowrap">$104,900</p>
+          <p class="font-display text-2xl text-accent font-bold whitespace-nowrap">$104,900</p>
         </div>
-        <p class="text-neutral-400 text-sm mt-4 leading-relaxed">A boardroom on wheels. Massaging captain's chairs, 36-speaker audio, and magnetic ride control that erases the road beneath you.</p>
+        <p class="text-slate-300 text-sm mt-4 leading-relaxed">A boardroom on wheels. Massaging captain's chairs, 36-speaker audio, and magnetic ride control that erases the road beneath you.</p>
         <div class="flex gap-3 mt-6">
-          <a href="#contact" class="magnetic hoverable flex-1 text-center bg-white/5 border border-white/10 text-white text-sm font-semibold py-3 rounded-full hover:border-accent hover:text-accent transition-colors">Reserve Test Drive</a>
-          <a href="#shipping" class="magnetic hoverable bg-accent text-ink text-sm font-semibold px-6 py-3 rounded-full hover:bg-accent2 transition-colors">Buy Now</a>
+          <a href="#contact" class="magnetic hoverable flex-1 text-center bg-navy-800 border border-sky-400/20 text-white text-sm font-semibold py-3 rounded-full hover:border-accent hover:text-accent">Reserve Test Drive</a>
+          <a href="#shipping" class="magnetic hoverable bg-accent text-navy-950 text-sm font-semibold px-6 py-3 rounded-full hover:bg-sky-300">Buy Now</a>
         </div>
       </div>
     </article>
 
     <!-- CARD 4 -->
-    <article class="car-card reveal group bg-carbon border border-white/5 rounded-2xl overflow-hidden hover:border-accent/30" style="transition-delay:.2s">
-      <div class="relative h-64 overflow-hidden">
-      <img src="https://images.unsplash.com/photo-1593941707882-a5bba14938c7?w=900&q=85"
-     alt="Solstice EV" class="card-img w-full h-full object-cover">
-        <span class="absolute top-4 left-4 bg-accent text-ink text-xs font-semibold px-3 py-1 rounded-full">Electric</span>
-        <span class="absolute top-4 right-4 bg-ink/70 backdrop-blur text-xs px-3 py-1 rounded-full border border-white/10">Pre-Order</span>
+    <article class="car-card reveal group bg-navy-900 border border-sky-400/15 rounded-2xl overflow-hidden hover:border-accent/50">
+      <div class="relative h-64 overflow-hidden bg-navy-800">
+        <img src="https://images.unsplash.com/photo-1593941707882-a5bba14938c7?auto=format&fit=crop&w=800&q=80"
+             alt="Solstice EV" loading="lazy" decoding="async" class="card-img w-full h-full object-cover">
+        <span class="absolute top-4 left-4 bg-accent text-navy-950 text-xs font-bold px-3 py-1 rounded-full">Electric</span>
+        <span class="absolute top-4 right-4 bg-navy-950/80 backdrop-blur text-sky-200 text-xs font-medium px-3 py-1 rounded-full border border-sky-400/20">Pre-Order</span>
       </div>
       <div class="p-7">
         <div class="flex items-start justify-between gap-4">
           <div>
-            <h3 class="font-display text-2xl text-white font-600">Solstice EV</h3>
-            <p class="text-neutral-500 text-sm mt-1">2026 · Concept Fastback · 620 hp · 480-mile range</p>
+            <h3 class="font-display text-2xl text-white font-semibold">Solstice EV</h3>
+            <p class="text-slate-400 text-sm mt-1">2026 · Concept Fastback · 620 hp · 480-mile range</p>
           </div>
-          <p class="font-display text-2xl text-accent font-600 whitespace-nowrap">$96,400</p>
+          <p class="font-display text-2xl text-accent font-bold whitespace-nowrap">$96,400</p>
         </div>
-        <p class="text-neutral-400 text-sm mt-4 leading-relaxed">The future, delivered early. A sculpted fastback with 800V ultra-fast charging, level-3 autonomy hardware, and a cabin of recycled silk and oak.</p>
+        <p class="text-slate-300 text-sm mt-4 leading-relaxed">The future, delivered early. A sculpted fastback with 800V ultra-fast charging, level-3 autonomy hardware, and a cabin of recycled silk and oak.</p>
         <div class="flex gap-3 mt-6">
-          <a href="#contact" class="magnetic hoverable flex-1 text-center bg-white/5 border border-white/10 text-white text-sm font-semibold py-3 rounded-full hover:border-accent hover:text-accent transition-colors">Join Waitlist</a>
-          <a href="#shipping" class="magnetic hoverable bg-accent text-ink text-sm font-semibold px-6 py-3 rounded-full hover:bg-accent2 transition-colors">Pre-Order</a>
+          <a href="#contact" class="magnetic hoverable flex-1 text-center bg-navy-800 border border-sky-400/20 text-white text-sm font-semibold py-3 rounded-full hover:border-accent hover:text-accent">Join Waitlist</a>
+          <a href="#shipping" class="magnetic hoverable bg-accent text-navy-950 text-sm font-semibold px-6 py-3 rounded-full hover:bg-sky-300">Pre-Order</a>
         </div>
       </div>
     </article>
 
-    <!-- CARD 5 (wide) -->
-    <article class="car-card reveal reveal-left group md:col-span-2 bg-carbon border border-white/5 rounded-2xl overflow-hidden hover:border-accent/30 md:grid md:grid-cols-2">
-      <div class="relative h-64 md:h-full overflow-hidden">
-       <img src="https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?w=900&q=85"
-     alt="Nocturne Coupé" class="card-img w-full h-full object-cover">
-        <span class="absolute top-4 left-4 bg-white text-ink text-xs font-semibold px-3 py-1 rounded-full">Flagship</span>
-        <span class="absolute top-4 right-4 bg-ink/70 backdrop-blur text-xs px-3 py-1 rounded-full border border-white/10">1 of 12</span>
+    <!-- CARD 5 (wide flagship with deep navy & gold accents) -->
+    <article class="car-card reveal group md:col-span-2 bg-gradient-to-br from-navy-900 via-navy-800 to-navy-900 border border-amber-400/30 rounded-2xl overflow-hidden hover:border-gold/70 md:grid md:grid-cols-2">
+      <div class="relative h-64 md:h-full overflow-hidden bg-navy-800">
+        <img src="https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=900&q=80"
+             alt="Nocturne Coupé" loading="lazy" decoding="async" class="card-img w-full h-full object-cover">
+        <span class="absolute top-4 left-4 bg-gold text-navy-950 text-xs font-bold px-3 py-1 rounded-full">Flagship</span>
+        <span class="absolute top-4 right-4 bg-navy-950/80 backdrop-blur text-amber-200 text-xs font-medium px-3 py-1 rounded-full border border-amber-400/25">1 of 12</span>
       </div>
       <div class="p-8 md:p-12 flex flex-col justify-center">
-        <h3 class="font-display text-3xl md:text-4xl text-white font-600">Nocturne Coupé</h3>
-        <p class="text-neutral-500 text-sm mt-2">2025 · Limited Series · 4.4L Twin-Turbo · 617 hp · 0–60 in 3.5s</p>
-        <p class="font-display text-4xl text-accent font-600 mt-5">$158,000</p>
-        <p class="text-neutral-400 text-sm mt-5 leading-relaxed">Twelve will ever exist. Hand-finished in satin gunmetal over carbon fibre, with laser-light headlamps and a bespoke exhaust tuned by ear in our Munich atelier.</p>
+        <h3 class="font-display text-3xl md:text-4xl text-white font-bold">Nocturne Coupé</h3>
+        <p class="text-slate-400 text-sm mt-2">2025 · Limited Series · 4.4L Twin-Turbo · 617 hp · 0–60 in 3.5s</p>
+        <p class="font-display text-4xl text-gold font-bold mt-5">$158,000</p>
+        <p class="text-slate-300 text-sm mt-5 leading-relaxed">Twelve will ever exist. Hand-finished in satin gunmetal over carbon fibre, with laser-light headlamps and a bespoke exhaust tuned by ear in our Munich atelier.</p>
         <div class="flex flex-wrap gap-3 mt-8">
-          <a href="#contact" class="magnetic hoverable bg-white/5 border border-white/10 text-white text-sm font-semibold px-7 py-3 rounded-full hover:border-accent hover:text-accent transition-colors">Enquire</a>
-          <a href="#shipping" class="magnetic hoverable bg-accent text-ink text-sm font-semibold px-7 py-3 rounded-full hover:bg-accent2 transition-colors">Secure Yours</a>
+          <a href="#contact" class="magnetic hoverable bg-navy-950/60 border border-sky-400/25 text-white text-sm font-semibold px-7 py-3 rounded-full hover:border-gold hover:text-gold">Enquire</a>
+          <a href="#shipping" class="magnetic hoverable bg-gold text-navy-950 text-sm font-semibold px-7 py-3 rounded-full hover:bg-amber-400">Secure Yours</a>
         </div>
       </div>
     </article>
@@ -279,153 +294,177 @@ tailwind.config = {
 </section>
 
 <!-- ================= SHIPPING ================= -->
-<section id="shipping" class="relative bg-carbon border-y border-white/5 py-28">
+<section id="shipping" class="relative bg-navy-900 border-y border-sky-400/15 py-24">
   <div class="max-w-7xl mx-auto px-6">
-    <p class="reveal text-accent tracking-[0.4em] text-xs uppercase mb-4 text-center">White-Glove Logistics</p>
-    <h2 class="reveal font-display font-700 text-4xl md:text-6xl text-white text-center" style="transition-delay:.1s">Shipping, Handled.</h2>
-    <p class="reveal max-w-2xl mx-auto text-neutral-500 text-center mt-6" style="transition-delay:.2s">From our showroom floor to your driveway — enclosed transport, full insurance, and real-time tracking on every single delivery.</p>
+    <p class="reveal text-gold font-semibold tracking-[0.35em] text-xs uppercase mb-3 text-center">White-Glove Logistics</p>
+    <h2 class="reveal font-display font-bold text-4xl md:text-6xl text-white text-center">Shipping, Handled.</h2>
+    <p class="reveal max-w-2xl mx-auto text-slate-400 text-center mt-5">From our showroom floor to your driveway — enclosed transport, full insurance, and real-time tracking on every single delivery.</p>
 
-    <div class="grid md:grid-cols-3 gap-6 mt-16">
-      <div class="reveal bg-steel border border-white/5 rounded-2xl p-8 hover:border-accent/30 transition-colors">
-        <div class="floaty w-12 h-12 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent font-display text-xl font-700">01</div>
-        <h3 class="font-display text-xl text-white font-600 mt-6">Enclosed Transport</h3>
-        <p class="text-neutral-400 text-sm mt-3 leading-relaxed">Your car travels in a climate-controlled, fully enclosed trailer with hydraulic lift gates and soft-strap tie-downs. Never exposed, never touched by weather.</p>
+    <div class="grid md:grid-cols-3 gap-6 mt-14">
+      <div class="reveal bg-navy-800/80 border border-sky-400/15 rounded-2xl p-8 hover:border-accent/50 transition-colors">
+        <div class="w-12 h-12 rounded-xl bg-sky-400/10 border border-sky-400/25 flex items-center justify-center text-accent font-display text-xl font-bold">01</div>
+        <h3 class="font-display text-xl text-white font-semibold mt-6">Enclosed Transport</h3>
+        <p class="text-slate-300 text-sm mt-3 leading-relaxed">Your car travels in a climate-controlled, fully enclosed trailer with hydraulic lift gates and soft-strap tie-downs. Never exposed, never touched by weather.</p>
       </div>
-      <div class="reveal bg-steel border border-white/5 rounded-2xl p-8 hover:border-accent/30 transition-colors" style="transition-delay:.1s">
-        <div class="floaty w-12 h-12 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent font-display text-xl font-700" style="animation-delay:.6s">02</div>
-        <h3 class="font-display text-xl text-white font-600 mt-6">Fully Insured Door-to-Door</h3>
-        <p class="text-neutral-400 text-sm mt-3 leading-relaxed">Every vehicle is covered by $2M cargo insurance from pickup to handover. Our drivers deliver to your exact address — no depots, no terminals.</p>
+      <div class="reveal bg-navy-800/80 border border-sky-400/15 rounded-2xl p-8 hover:border-gold/50 transition-colors" style="transition-delay:.08s">
+        <div class="w-12 h-12 rounded-xl bg-amber-400/10 border border-amber-400/25 flex items-center justify-center text-gold font-display text-xl font-bold">02</div>
+        <h3 class="font-display text-xl text-white font-semibold mt-6">Fully Insured Door-to-Door</h3>
+        <p class="text-slate-300 text-sm mt-3 leading-relaxed">Every vehicle is covered by $2M cargo insurance from pickup to handover. Our drivers deliver to your exact address — no depots, no terminals.</p>
       </div>
-      <div class="reveal bg-steel border border-white/5 rounded-2xl p-8 hover:border-accent/30 transition-colors" style="transition-delay:.2s">
-        <div class="floaty w-12 h-12 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent font-display text-xl font-700" style="animation-delay:1.2s">03</div>
-        <h3 class="font-display text-xl text-white font-600 mt-6">Live GPS Tracking</h3>
-        <p class="text-neutral-400 text-sm mt-3 leading-relaxed">Follow your car in real time from your phone. You'll receive photo confirmation at pickup, transit updates, and a 30-minute arrival notification.</p>
+      <div class="reveal bg-navy-800/80 border border-sky-400/15 rounded-2xl p-8 hover:border-accent/50 transition-colors" style="transition-delay:.16s">
+        <div class="w-12 h-12 rounded-xl bg-sky-400/10 border border-sky-400/25 flex items-center justify-center text-accent font-display text-xl font-bold">03</div>
+        <h3 class="font-display text-xl text-white font-semibold mt-6">Live GPS Tracking</h3>
+        <p class="text-slate-300 text-sm mt-3 leading-relaxed">Follow your car in real time from your phone. You'll receive photo confirmation at pickup, transit updates, and a 30-minute arrival notification.</p>
       </div>
     </div>
 
     <!-- Rates table -->
-    <div class="reveal mt-14 bg-steel border border-white/5 rounded-2xl overflow-hidden">
-      <div class="grid grid-cols-3 text-xs uppercase tracking-widest text-neutral-500 border-b border-white/5 px-8 py-4">
+    <div class="reveal mt-12 bg-navy-800/80 border border-sky-400/15 rounded-2xl overflow-hidden">
+      <div class="grid grid-cols-3 text-xs font-semibold uppercase tracking-widest text-sky-300/80 bg-navy-950/60 border-b border-sky-400/15 px-6 sm:px-8 py-4">
         <span>Region</span><span>Est. Time</span><span class="text-right">Rate</span>
       </div>
-      <div class="divide-y divide-white/5 text-sm">
-        <div class="grid grid-cols-3 px-8 py-5 hover:bg-white/[.02] transition-colors"><span class="text-white font-medium">Domestic (USA)</span><span class="text-neutral-400">3–7 days</span><span class="text-accent font-semibold text-right">$1,450 · Free over $150k</span></div>
-        <div class="grid grid-cols-3 px-8 py-5 hover:bg-white/[.02] transition-colors"><span class="text-white font-medium">Canada & Mexico</span><span class="text-neutral-400">7–12 days</span><span class="text-accent font-semibold text-right">$2,900</span></div>
-        <div class="grid grid-cols-3 px-8 py-5 hover:bg-white/[.02] transition-colors"><span class="text-white font-medium">Europe & UK</span><span class="text-neutral-400">2–4 weeks</span><span class="text-accent font-semibold text-right">$4,800</span></div>
-        <div class="grid grid-cols-3 px-8 py-5 hover:bg-white/[.02] transition-colors"><span class="text-white font-medium">Middle East & Asia</span><span class="text-neutral-400">4–6 weeks</span><span class="text-accent font-semibold text-right">$6,200</span></div>
+      <div class="divide-y divide-sky-400/10 text-sm">
+        <div class="grid grid-cols-3 px-6 sm:px-8 py-5 hover:bg-sky-400/5 transition-colors"><span class="text-white font-medium">Domestic (USA)</span><span class="text-slate-400">3–7 days</span><span class="text-accent font-semibold text-right">$1,450 · Free over $150k</span></div>
+        <div class="grid grid-cols-3 px-6 sm:px-8 py-5 hover:bg-sky-400/5 transition-colors"><span class="text-white font-medium">Canada & Mexico</span><span class="text-slate-400">7–12 days</span><span class="text-accent font-semibold text-right">$2,900</span></div>
+        <div class="grid grid-cols-3 px-6 sm:px-8 py-5 hover:bg-sky-400/5 transition-colors"><span class="text-white font-medium">Europe & UK</span><span class="text-slate-400">2–4 weeks</span><span class="text-accent font-semibold text-right">$4,800</span></div>
+        <div class="grid grid-cols-3 px-6 sm:px-8 py-5 hover:bg-sky-400/5 transition-colors"><span class="text-white font-medium">Middle East & Asia</span><span class="text-slate-400">4–6 weeks</span><span class="text-accent font-semibold text-right">$6,200</span></div>
       </div>
-      <p class="px-8 py-4 text-xs text-neutral-600 border-t border-white/5">All rates include enclosed transport, insurance, customs documentation assistance, and a post-delivery 50-point walkthrough with a  Ignitia Strategies specialist.</p>
+      <p class="px-6 sm:px-8 py-4 text-xs text-slate-400 bg-navy-950/40 border-t border-sky-400/15">All rates include enclosed transport, insurance, customs documentation assistance, and a post-delivery 50-point walkthrough with an Ignitia Strategies specialist.</p>
     </div>
   </div>
 </section>
 
 <!-- ================= WHY US ================= -->
-<section id="why" class="max-w-7xl mx-auto px-6 py-28 grid md:grid-cols-2 gap-16 items-center">
+<section id="why" class="max-w-7xl mx-auto px-6 py-24 grid md:grid-cols-2 gap-16 items-center">
   <div class="reveal reveal-left">
-    <p class="text-accent tracking-[0.4em] text-xs uppercase mb-4">The  Ignitia Strategies Standard</p>
-    <h2 class="font-display font-700 text-4xl md:text-5xl text-white leading-tight">Why the world's collectors choose us.</h2>
+    <p class="text-accent font-semibold tracking-[0.35em] text-xs uppercase mb-3">The Ignitia Strategies Standard</p>
+    <h2 class="font-display font-bold text-4xl md:text-5xl text-white leading-tight">Why the world's collectors choose us.</h2>
     <ul class="mt-10 space-y-6">
-      <li class="flex gap-4"><span class="text-accent font-display font-700">✓</span><div><p class="text-white font-medium">212-Point Master Inspection</p><p class="text-neutral-500 text-sm mt-1">Two master technicians certify every system — compression, paint depth, electronics, and a 60-mile road test.</p></div></li>
-      <li class="flex gap-4"><span class="text-accent font-display font-700">✓</span><div><p class="text-white font-medium">12-Month Powertrain Warranty</p><p class="text-neutral-500 text-sm mt-1">Included on every vehicle, extendable to 5 years, honored at 1,400 partner workshops worldwide.</p></div></li>
-      <li class="flex gap-4"><span class="text-accent font-display font-700">✓</span><div><p class="text-white font-medium">7-Day Return Promise</p><p class="text-neutral-500 text-sm mt-1">If it doesn't feel right in your garage, we'll collect it and refund you in full — no questions asked.</p></div></li>
+      <li class="flex gap-4"><span class="w-6 h-6 rounded-full bg-sky-400/15 text-accent flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span><div><p class="text-white font-semibold">212-Point Master Inspection</p><p class="text-slate-400 text-sm mt-1">Two master technicians certify every system — compression, paint depth, electronics, and a 60-mile road test.</p></div></li>
+      <li class="flex gap-4"><span class="w-6 h-6 rounded-full bg-amber-400/15 text-gold flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span><div><p class="text-white font-semibold">12-Month Powertrain Warranty</p><p class="text-slate-400 text-sm mt-1">Included on every vehicle, extendable to 5 years, honored at 1,400 partner workshops worldwide.</p></div></li>
+      <li class="flex gap-4"><span class="w-6 h-6 rounded-full bg-sky-400/15 text-accent flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span><div><p class="text-white font-semibold">7-Day Return Promise</p><p class="text-slate-400 text-sm mt-1">If it doesn't feel right in your garage, we'll collect it and refund you in full — no questions asked.</p></div></li>
     </ul>
   </div>
   <div class="reveal reveal-right">
     <img
-  src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1200&q=85"
-  alt=" Ignitia Strategies certified vehicle"
-  class="rounded-2xl border border-white/5 w-full object-cover"
->
+      src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1000&q=80"
+      alt="Ignitia Strategies certified vehicle"
+      loading="lazy"
+      decoding="async"
+      class="rounded-2xl border border-sky-400/20 shadow-2xl shadow-navy-950 w-full object-cover"
+    >
     <div class="mt-6 grid grid-cols-2 gap-4">
-      <div class="bg-carbon border border-white/5 rounded-xl p-5 text-center"><p class="font-display text-2xl text-accent font-600">0</p><p class="text-neutral-500 text-xs mt-1">Accident vehicles sold — ever</p></div>
-      <div class="bg-carbon border border-white/5 rounded-xl p-5 text-center"><p class="font-display text-2xl text-accent font-600">98%</p><p class="text-neutral-500 text-xs mt-1">Of clients buy with us again</p></div>
+      <div class="bg-navy-900 border border-sky-400/15 rounded-xl p-5 text-center"><p class="font-display text-2xl text-accent font-bold">0</p><p class="text-slate-400 text-xs mt-1">Accident vehicles sold — ever</p></div>
+      <div class="bg-navy-900 border border-amber-400/20 rounded-xl p-5 text-center"><p class="font-display text-2xl text-gold font-bold">98%</p><p class="text-slate-400 text-xs mt-1">Of clients buy with us again</p></div>
     </div>
   </div>
 </section>
 
 <!-- ================= CTA ================= -->
-<section id="contact" class="relative py-28 overflow-hidden">
-  <div class="absolute inset-0 bg-gradient-to-b from-ink via-steel to-ink"></div>
+<section id="contact" class="relative py-24 overflow-hidden bg-gradient-to-b from-navy-950 via-navy-800 to-navy-950 border-t border-sky-400/15">
+  <div class="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 mx-auto w-[34rem] h-64 rounded-full bg-sky-500/15 blur-3xl"></div>
   <div class="relative max-w-3xl mx-auto px-6 text-center">
-    <h2 class="reveal font-display font-700 text-4xl md:text-6xl text-white">Your next car is <span class="text-accent">waiting.</span></h2>
-    <p class="reveal text-neutral-400 mt-6" style="transition-delay:.1s">Speak with a specialist within one business hour. No pressure, no scripts — just honest advice on the right car for you.</p>
-    <form class="reveal mt-10 flex flex-col sm:flex-row gap-3 max-w-lg mx-auto" style="transition-delay:.2s">
-      <input type="email" required placeholder="you@email.com" class="flex-1 bg-white/5 border border-white/10 rounded-full px-6 py-4 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-accent transition-colors">
-      <button type="submit" class="magnetic hoverable bg-accent text-ink font-semibold px-8 py-4 rounded-full hover:bg-accent2 transition-colors">Get in Touch</button>
+    <h2 class="reveal font-display font-bold text-4xl md:text-6xl text-white">Your next car is <span class="headline-gradient">waiting.</span></h2>
+    <p class="reveal text-slate-300 mt-5">Speak with a specialist within one business hour. No pressure, no scripts — just honest advice on the right car for you.</p>
+    <form id="contact-form" class="reveal mt-9 flex flex-col sm:flex-row gap-3 max-w-lg mx-auto">
+      <input type="email" required placeholder="you@email.com" class="flex-1 bg-navy-950/80 border border-sky-400/25 rounded-full px-6 py-4 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-accent transition-colors">
+      <button type="submit" class="magnetic hoverable bg-gradient-to-r from-accent to-blue-500 text-navy-950 font-semibold px-8 py-4 rounded-full shadow-lg shadow-sky-500/25 hover:opacity-95">Get in Touch</button>
     </form>
-    <p class="reveal text-neutral-600 text-xs mt-5" style="transition-delay:.3s">Or call us directly: +1 (800) 555-0199 · Mon–Sat, 9am–7pm EST</p>
+    <p id="form-status" class="text-accent font-semibold text-sm mt-4 hidden">Thank you — an Ignitia Strategies specialist will reach out within one business hour.</p>
+    <p class="reveal text-slate-400 text-xs mt-5">Or call us directly: +1 (800) 555-0199 · Mon–Sat, 9am–7pm EST</p>
   </div>
 </section>
 
 <!-- ================= FOOTER ================= -->
-<footer class="border-t border-white/5 bg-ink">
+<footer class="border-t border-sky-400/15 bg-navy-950">
   <div class="max-w-7xl mx-auto px-6 py-14 grid md:grid-cols-4 gap-10 text-sm">
     <div>
-      <p class="font-display tracking-[0.3em] text-white text-lg"> Ignitia Strategies<span class="text-accent">.</span>MOTORS</p>
-      <p class="text-neutral-600 mt-4 leading-relaxed">Curated performance automobiles, delivered worldwide since 2009.</p>
+      <p class="font-display font-bold tracking-[0.22em] text-white text-base">IGNITIA STRATEGIES<span class="text-gold">.</span>MOTORS</p>
+      <p class="text-slate-400 mt-4 leading-relaxed">Curated performance automobiles, delivered worldwide since 2009.</p>
     </div>
-    <div><p class="text-white font-medium mb-4">Showroom</p><p class="text-neutral-500 leading-relaxed">880 Apex Boulevard<br>Miami, FL 33132<br>United States</p></div>
-    <div><p class="text-white font-medium mb-4">Contact</p><p class="text-neutral-500 leading-relaxed">+1 (800) 555-0199<br>sales@motors.com</p></div>
-    <div><p class="text-white font-medium mb-4">Hours</p><p class="text-neutral-500 leading-relaxed">Mon–Fri · 9:00 – 19:00<br>Saturday · 10:00 – 17:00</p></div>
+    <div><p class="text-white font-semibold mb-4">Showroom</p><p class="text-slate-400 leading-relaxed">880 Apex Boulevard<br>Miami, FL 33132<br>United States</p></div>
+    <div><p class="text-white font-semibold mb-4">Contact</p><p class="text-slate-400 leading-relaxed">+1 (800) 555-0199<br>sales@motors.com</p></div>
+    <div><p class="text-white font-semibold mb-4">Hours</p><p class="text-slate-400 leading-relaxed">Mon–Fri · 9:00 – 19:00<br>Saturday · 10:00 – 17:00</p></div>
   </div>
-  <div class="border-t border-white/5 py-6 text-center text-xs text-neutral-700">© 2026  Ignitia Strategies Motors. All rights reserved. Vehicle images are illustrative.</div>
+  <div class="border-t border-sky-400/10 py-6 text-center text-xs text-slate-500">© 2026 Ignitia Strategies Motors. All rights reserved. Vehicle images are illustrative.</div>
 </footer>
 
 <script>
-/* ---------- Cursor spotlight ---------- */
-const root = document.documentElement;
-const dot = document.querySelector('.cursor-dot');
-const ring = document.querySelector('.cursor-ring');
-let rx = innerWidth/2, ry = innerHeight/2, tx = rx, ty = ry;
+/* ---------- GPU-composited cursor (only active on fine pointer devices) ---------- */
+if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  const dot = document.querySelector('.cursor-dot');
+  const ring = document.querySelector('.cursor-ring');
+  let rx = innerWidth / 2, ry = innerHeight / 2, tx = rx, ty = ry, rafId = null;
 
-window.addEventListener('mousemove', e => {
-  root.style.setProperty('--mx', e.clientX + 'px');
-  root.style.setProperty('--my', e.clientY + 'px');
-  dot.style.left = e.clientX + 'px';
-  dot.style.top = e.clientY + 'px';
-  tx = e.clientX; ty = e.clientY;
-});
-(function ringLoop(){
-  rx += (tx - rx) * 0.16; ry += (ty - ry) * 0.16;
-  ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
-  requestAnimationFrame(ringLoop);
-})();
-document.querySelectorAll('a, button, .hoverable, input').forEach(el => {
-  el.addEventListener('mouseenter', () => ring.classList.add('grow'));
-  el.addEventListener('mouseleave', () => ring.classList.remove('grow'));
-});
+  function renderCursor() {
+    rx += (tx - rx) * 0.2;
+    ry += (ty - ry) * 0.2;
+    ring.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
+    if (Math.abs(tx - rx) > 0.1 || Math.abs(ty - ry) > 0.1) {
+      rafId = requestAnimationFrame(renderCursor);
+    } else {
+      rafId = null;
+    }
+  }
+
+  window.addEventListener('mousemove', e => {
+    tx = e.clientX;
+    ty = e.clientY;
+    dot.style.transform = `translate3d(${tx}px, ${ty}px, 0)`;
+    if (!rafId) rafId = requestAnimationFrame(renderCursor);
+  }, { passive: true });
+
+  document.querySelectorAll('a, button, .hoverable, input').forEach(el => {
+    el.addEventListener('mouseenter', () => ring.classList.add('grow'), { passive: true });
+    el.addEventListener('mouseleave', () => ring.classList.remove('grow'), { passive: true });
+  });
+}
 
 /* ---------- Magnetic buttons ---------- */
 document.querySelectorAll('.magnetic').forEach(btn => {
   btn.addEventListener('mousemove', e => {
     const r = btn.getBoundingClientRect();
-    const x = e.clientX - r.left - r.width/2;
-    const y = e.clientY - r.top - r.height/2;
-    btn.style.transform = `translate(${x*0.28}px, ${y*0.32}px)`;
-  });
-  btn.addEventListener('mouseleave', () => { btn.style.transform = 'translate(0,0)'; });
+    const x = e.clientX - r.left - r.width / 2;
+    const y = e.clientY - r.top - r.height / 2;
+    btn.style.transform = `translate3d(${x * 0.22}px, ${y * 0.26}px, 0)`;
+  }, { passive: true });
+  btn.addEventListener('mouseleave', () => {
+    btn.style.transform = 'translate3d(0,0,0)';
+  }, { passive: true });
 });
 
 /* ---------- Scroll reveal ---------- */
 const io = new IntersectionObserver(entries => {
-  entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('revealed'); io.unobserve(en.target); } });
-}, { threshold: 0.12 });
+  entries.forEach(en => {
+    if (en.isIntersecting) {
+      en.target.classList.add('revealed');
+      io.unobserve(en.target);
+    }
+  });
+}, { threshold: 0.1 });
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
 /* ---------- Animated counters ---------- */
 const counterIO = new IntersectionObserver(entries => {
   entries.forEach(en => {
     if (!en.isIntersecting) return;
-    const el = en.target, target = +el.dataset.count, dur = 1600, t0 = performance.now();
-    (function tick(t){
-      const p = Math.min((t - t0)/dur, 1);
-      el.textContent = Math.round(target * (1 - Math.pow(1-p, 3))).toLocaleString();
+    const el = en.target, target = +el.dataset.count, dur = 1400, t0 = performance.now();
+    (function tick(t) {
+      const p = Math.min((t - t0) / dur, 1);
+      el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))).toLocaleString();
       if (p < 1) requestAnimationFrame(tick);
     })(t0);
     counterIO.unobserve(el);
   });
-}, { threshold: 0.6 });
+}, { threshold: 0.5 });
 document.querySelectorAll('[data-count]').forEach(el => counterIO.observe(el));
+
+/* ---------- Contact form feedback ---------- */
+document.getElementById('contact-form').addEventListener('submit', e => {
+  e.preventDefault();
+  document.getElementById('form-status').classList.remove('hidden');
+  e.target.reset();
+});
 </script>
 </body>
 </html>
